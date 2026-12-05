@@ -1,0 +1,26 @@
+{
+  "description": "A new shop: no listings, no orders, no reviews.",
+  "shops": [
+    {
+      "shop": {
+        "shop_id": 40000001,
+        "shop_name": "FernleafStudio",
+        "title": "FernleafStudio - invented test shop",
+        "announcement": "Invented shop for automated tests.",
+        "currency_code": "USD",
+        "creation_timestamp": "{{now-900d}}",
+        "sale_message": "Thanks for your order!",
+        "digital_sale_message": null,
+        "review_average": 0,
+        "review_count": 0,
+        "transaction_sold_count": 0,
+        "listing_active_count": 0,
+        "is_vacation": false,
+        "vacation_message": null,
+        "url": "https://shop.example.test/FernleafStudio"
+      },
+      "listings": [],
+      "receipts": []
+    }
+  ]
+}

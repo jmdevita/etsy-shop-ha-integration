@@ -1,0 +1,52 @@
+# ha-agent-qa config for the Etsy integration. Paths are relative to the repo root.
+
+[integration]
+domain = "etsyapp"
+path = "custom_components/etsyapp"
+# The config flow has several steps (connection mode, proxy details, maybe a
+# shop choice), so qa_plugin.py's add_entry answers them instead of `entry`.
+# Direct mode is OAuth with a browser redirect to etsy.com and can't be driven,
+# so tests use proxy mode against the fake bridge. No integration change needed:
+# the proxy URL is a config-flow field.
+
+[ha]
+version = "stable"
+port = 8126                  # parcel-ha's stack uses 8124, so both can run at once
+time_zone = "America/New_York"
+country = "US"
+currency = "USD"
+unit_system = "us_customary"
+# container_tz = "auto" (the default) puts the container's clock far from
+# time_zone, so order dates formatted with the host clock show up as wrong.
+
+[services]
+compose = "tests/agent-qa/compose.fake.yml"
+
+[services.urls]
+fake = "http://127.0.0.1:${FAKE_ETSY_PORT:-18092}"
+
+[egress]
+# Nothing outside the test network: the fake bridge is the only upstream, and
+# python-dateutil ships with Home Assistant, so no PyPI access is needed.
+allow = []
+
+[plugin]
+module = "tests/agent-qa/qa_plugin.py"
+
+[agent]
+watch = ["custom_components/etsyapp", "README.md", "info.md", "examples"]
+max_steps = 45
+scenarios = [
+    "a shop with no orders, listings or reviews",
+    "a new order arriving (add_order) and the new_order device trigger running an automation",
+    "a new review (review_count going up) and a listing dropping to the low-stock threshold",
+    "more paid orders than the 10 the integration fetches, then one more order",
+    "an order with several items, quantity above 1, variations, a gift message or a buyer message",
+    "money in a zero-decimal currency (the jpy scenario) and order dates in HA's time zone",
+    "the bridge failing (429, 500, 401) on one endpoint or all, then recovering",
+    "Home Assistant restarting or the entry reloading, and which events fire again afterwards",
+]
+
+[safety]
+# Invented receipt and buyer ids are harmless; nothing real is ever loaded.
+scrub = []

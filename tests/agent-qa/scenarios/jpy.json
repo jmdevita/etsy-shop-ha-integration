@@ -1,0 +1,210 @@
+{
+  "description": "Same shop id selling in Japanese yen. Etsy money objects use divisor 1 for JPY (3800 means 3,800 yen, not 38.00).",
+  "shops": [
+    {
+      "shop": {
+        "shop_id": 40000001,
+        "shop_name": "FernleafStudio",
+        "title": "FernleafStudio - invented test shop",
+        "announcement": "Invented shop for automated tests.",
+        "currency_code": "JPY",
+        "creation_timestamp": "{{now-900d}}",
+        "sale_message": "Thanks for your order!",
+        "digital_sale_message": null,
+        "review_average": 4.7,
+        "review_count": 42,
+        "transaction_sold_count": 318,
+        "listing_active_count": 2,
+        "is_vacation": false,
+        "vacation_message": null,
+        "url": "https://shop.example.test/FernleafStudio"
+      },
+      "listings": [
+        {
+          "listing_id": 1100000101,
+          "title": "Indigo Furoshiki Wrap",
+          "state": "active",
+          "price": {
+            "amount": 3800,
+            "divisor": 1,
+            "currency_code": "JPY"
+          },
+          "currency_code": "JPY",
+          "quantity": 6,
+          "views": 100,
+          "num_favorers": 5
+        },
+        {
+          "listing_id": 1100000102,
+          "title": "Kintsugi Repair Kit",
+          "state": "active",
+          "price": {
+            "amount": 5500,
+            "divisor": 1,
+            "currency_code": "JPY"
+          },
+          "currency_code": "JPY",
+          "quantity": 3,
+          "views": 100,
+          "num_favorers": 5
+        }
+      ],
+      "receipts": [
+        {
+          "receipt_id": 9100000101,
+          "buyer_user_id": 30000101,
+          "name": "Kai Example",
+          "status": "Paid",
+          "is_paid": true,
+          "is_shipped": false,
+          "created_timestamp": "{{now-2h}}",
+          "updated_timestamp": "{{now-2h}}",
+          "message_from_buyer": null,
+          "is_gift": false,
+          "gift_message": null,
+          "subtotal": {
+            "amount": 7600,
+            "divisor": 1,
+            "currency_code": "JPY"
+          },
+          "total_shipping_cost": {
+            "amount": 800,
+            "divisor": 1,
+            "currency_code": "JPY"
+          },
+          "total_tax_cost": {
+            "amount": 0,
+            "divisor": 1,
+            "currency_code": "JPY"
+          },
+          "discount_amt": {
+            "amount": 0,
+            "divisor": 1,
+            "currency_code": "JPY"
+          },
+          "grandtotal": {
+            "amount": 8400,
+            "divisor": 1,
+            "currency_code": "JPY"
+          },
+          "transactions": [
+            {
+              "transaction_id": 9200000101,
+              "receipt_id": 9100000101,
+              "buyer_user_id": 30000101,
+              "listing_id": 1100000101,
+              "title": "Indigo Furoshiki Wrap",
+              "sku": "",
+              "quantity": 2,
+              "price": {
+                "amount": 3800,
+                "divisor": 1,
+                "currency_code": "JPY"
+              },
+              "variations": [],
+              "created_timestamp": "{{now-2h}}",
+              "updated_timestamp": "{{now-2h}}"
+            }
+          ],
+          "_payment": {
+            "payment_id": 9107000101,
+            "receipt_id": 9100000101,
+            "amount_gross": {
+              "amount": 8400,
+              "divisor": 1,
+              "currency_code": "JPY"
+            },
+            "amount_fees": {
+              "amount": 798,
+              "divisor": 1,
+              "currency_code": "JPY"
+            },
+            "amount_net": {
+              "amount": 7602,
+              "divisor": 1,
+              "currency_code": "JPY"
+            },
+            "currency": "JPY"
+          }
+        },
+        {
+          "receipt_id": 9100000100,
+          "buyer_user_id": 30000100,
+          "name": "Mio Sample",
+          "status": "Completed",
+          "is_paid": true,
+          "is_shipped": true,
+          "created_timestamp": "{{now-2d}}",
+          "updated_timestamp": "{{now-2d}}",
+          "message_from_buyer": null,
+          "is_gift": false,
+          "gift_message": null,
+          "subtotal": {
+            "amount": 5500,
+            "divisor": 1,
+            "currency_code": "JPY"
+          },
+          "total_shipping_cost": {
+            "amount": 800,
+            "divisor": 1,
+            "currency_code": "JPY"
+          },
+          "total_tax_cost": {
+            "amount": 0,
+            "divisor": 1,
+            "currency_code": "JPY"
+          },
+          "discount_amt": {
+            "amount": 0,
+            "divisor": 1,
+            "currency_code": "JPY"
+          },
+          "grandtotal": {
+            "amount": 6300,
+            "divisor": 1,
+            "currency_code": "JPY"
+          },
+          "transactions": [
+            {
+              "transaction_id": 9200000100,
+              "receipt_id": 9100000100,
+              "buyer_user_id": 30000100,
+              "listing_id": 1100000102,
+              "title": "Kintsugi Repair Kit",
+              "sku": "",
+              "quantity": 1,
+              "price": {
+                "amount": 5500,
+                "divisor": 1,
+                "currency_code": "JPY"
+              },
+              "variations": [],
+              "created_timestamp": "{{now-2d}}",
+              "updated_timestamp": "{{now-2d}}"
+            }
+          ],
+          "_payment": {
+            "payment_id": 9107000100,
+            "receipt_id": 9100000100,
+            "amount_gross": {
+              "amount": 6300,
+              "divisor": 1,
+              "currency_code": "JPY"
+            },
+            "amount_fees": {
+              "amount": 598,
+              "divisor": 1,
+              "currency_code": "JPY"
+            },
+            "amount_net": {
+              "amount": 5702,
+              "divisor": 1,
+              "currency_code": "JPY"
+            },
+            "currency": "JPY"
+          }
+        }
+      ]
+    }
+  ]
+}
