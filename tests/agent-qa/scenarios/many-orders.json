@@ -1,5 +1,9 @@
 {
   "description": "Same shop with 14 paid orders, newest first (4 unshipped). The integration only fetches the newest 10 receipts, so a new order then pushes the oldest out of the window.",
+  "qa_expect": [
+    "The integration fetches only the newest 10 paid receipts: Recent Orders is 10 (one line item each), Pending Orders is 4 (receipts 9100001000 to 9100001003).",
+    "Last Order is receipt 9100001000 (Buyer A Example), placed about 10 hours ago."
+  ],
   "shops": [
     {
       "shop": {
