@@ -131,8 +131,9 @@ class EtsyPlugin(Plugin):
         ]}
         pending = {"type": "markdown", "title": "Pending orders", "content": (
             "{% set p = state_attr('{E}pending_orders', 'pending') or [] %}"
-            "{{ states('{E}pending_orders') }} pending, oldest "
-            "{{ state_attr('{E}pending_orders', 'oldest_order_date') }}\n"
+            "{{ states('{E}pending_orders') }} pending"
+            "{% set oldest = state_attr('{E}pending_orders', 'oldest_order_date') %}"
+            "{% if oldest %}, oldest {{ oldest }}{% endif %}\n"
             "{% for o in p %}\n- #{{ o.receipt_id }} {{ o.order_date }} · {{ o.item_count }} item(s) · "
             "{{ o.currency_code }} {{ o.grandtotal | default(o.order_total) }}{% if o.buyer_name %} · "
             "{{ o.buyer_name }}{% endif %}\n{% endfor %}")}
@@ -178,8 +179,9 @@ class EtsyPlugin(Plugin):
     async def _data(self, ctx) -> dict:
         return await ctx.fetch("GET", f"{ctx.url('fake')}/_admin/data")
 
-    async def _put(self, ctx, shops: list) -> dict:
+    async def _put(self, ctx, shops: list, tool_name: str) -> dict:
         result = await ctx.fetch("POST", f"{ctx.url('fake')}/_admin/data", shops)
+        ctx.data_source(tool_name, made_by_agent=True)  # its FAILs are marked in the report
         await ctx.refresh()
         return result
 
@@ -192,12 +194,13 @@ class EtsyPlugin(Plugin):
 
     @tool
     async def load_scenario(self, ctx, name: str):
-        """Replace all shop data with a prepared scenario and refresh Home Assistant.
+        """Replace all shop data with a prepared scenario and refresh Home Assistant. Returns what the integration should show for this data ("expected"): test those first and take them as given.
 
         Args:
             name: a name from list_scenarios
         """
         result = await ctx.fetch("POST", f"{ctx.url('fake')}/_admin/scenario/{name}")
+        ctx.data_source(f"scenario {name}")
         await ctx.refresh()
         return result
 
@@ -221,7 +224,7 @@ class EtsyPlugin(Plugin):
         Args:
             shops: a list of {"shop": {...}, "listings": [...], "receipts": [...]} in Etsy API v3 shapes
         """
-        return await self._put(ctx, shops)
+        return await self._put(ctx, shops, "set_shop_data")
 
     @tool
     async def update_shop(self, ctx, fields: dict):
@@ -232,7 +235,7 @@ class EtsyPlugin(Plugin):
         """
         shops = (await self._data(ctx))["shops"]
         shops[0]["shop"].update(fields)
-        await self._put(ctx, shops)
+        await self._put(ctx, shops, "update_shop")
         return {"shop": shops[0]["shop"]}
 
     @tool
@@ -250,7 +253,7 @@ class EtsyPlugin(Plugin):
             raise ValueError(f"no listing {listing_id}; ids: {[l['listing_id'] for l in shops[0]['listings']]}")
         listing["quantity"] = quantity
         listing["state"] = "active" if active else "sold_out"
-        await self._put(ctx, shops)
+        await self._put(ctx, shops, "set_listing_quantity")
         return {"listing": listing}
 
     @tool
@@ -307,7 +310,7 @@ class EtsyPlugin(Plugin):
         }
         shop["receipts"].insert(0, receipt)
         shop["shop"]["transaction_sold_count"] = shop["shop"].get("transaction_sold_count", 0) + sum(t["quantity"] for t in txns)
-        await self._put(ctx, shops)
+        await self._put(ctx, shops, "add_order")
         return {"receipt": receipt, "orders_in_shop": len(shop["receipts"])}
 
     @tool
@@ -319,6 +322,8 @@ class EtsyPlugin(Plugin):
             endpoint: only this endpoint: shops, shop, listings, receipts (both the recent and the pending fetch), payments or transactions; none for all
             times: fail only this many calls, then work again; none for every call
         """
+        if status:
+            ctx.expect_errors(True)  # errors logged while the bridge fails are on purpose, not a failed run
         result = await ctx.fetch("POST", f"{ctx.url('fake')}/_admin/fail",
                                  {"status": status or None, "endpoint": endpoint, "times": times})
         marker = await self.before_refresh(ctx)
@@ -330,6 +335,8 @@ class EtsyPlugin(Plugin):
             if await self.is_settled(ctx, marker):
                 await asyncio.sleep(1)
                 break
+        if not status:
+            ctx.expect_errors(False)
         requests = (await ctx.fetch("GET", f"{ctx.url('fake')}/_admin/requests"))[marker:]
         return {**result, "settled_after_s": round(time.time() - start),
                 "calls_seen": [f"{r['endpoint']} {r['status']}" for r in requests]}
