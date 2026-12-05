@@ -1,0 +1,20 @@
+# The fake Etsy proxy (a stand-in for the etsy_proxy bridge). ha-agent-qa
+# starts it and attaches it to the test network under its service name, so the
+# config flow's proxy URL is http://fake-etsy:8000.
+services:
+  fake-etsy:
+    image: python:3.13-slim
+    command: ["python", "/app/fake_etsy/server.py"]
+    ports:
+      - "127.0.0.1:${FAKE_ETSY_PORT:-18092}:8000"
+    environment:
+      PORT: "8000"
+      FAKE_ETSY_SCENARIO: ${FAKE_ETSY_SCENARIO:-default}
+      FAKE_ETSY_SCENARIOS: /app/scenarios
+      # Invented credentials; qa_plugin.py answers the config flow with the same.
+      FAKE_ETSY_API_KEY: qa-fake-api-key
+      FAKE_ETSY_HMAC_SECRET: qa-fake-hmac-secret
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./fake_etsy:/app/fake_etsy:ro
+      - ./scenarios:/app/scenarios:ro
