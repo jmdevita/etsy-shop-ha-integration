@@ -49,7 +49,21 @@ async def async_setup_entry(
     )
 
 
-class EtsyShopInfo(CoordinatorEntity, SensorEntity):
+class EtsySensorEntity(CoordinatorEntity, SensorEntity):
+    """Base for the Etsy sensors: shows the coordinator's data as soon as it is added."""
+
+    async def async_added_to_hass(self) -> None:
+        """Fill the state from data the coordinator already holds.
+
+        Without this, a sensor added after the coordinator's first refresh
+        (setup, entry reload, restart) stays unknown until the next poll.
+        """
+        await super().async_added_to_hass()
+        if self.coordinator.data:
+            self._handle_coordinator_update()
+
+
+class EtsyShopInfo(EtsySensorEntity):
     """Representation of sensor that shows basic Etsy shop information."""
 
     def __init__(self, coordinator: EtsyUpdateCoordinator) -> None:
@@ -122,7 +136,7 @@ class EtsyShopInfo(CoordinatorEntity, SensorEntity):
         self.async_write_ha_state()
 
 
-class EtsyActiveListings(CoordinatorEntity, SensorEntity):
+class EtsyActiveListings(EtsySensorEntity):
     """Representation of sensor that shows active listings count and details."""
 
     def __init__(self, coordinator: EtsyUpdateCoordinator) -> None:
@@ -201,7 +215,7 @@ class EtsyActiveListings(CoordinatorEntity, SensorEntity):
         self.async_write_ha_state()
 
 
-class EtsyRecentOrders(CoordinatorEntity, SensorEntity):
+class EtsyRecentOrders(EtsySensorEntity):
     """Representation of sensor that shows recent transactions/orders."""
 
     def __init__(self, coordinator: EtsyUpdateCoordinator) -> None:
@@ -274,7 +288,7 @@ class EtsyRecentOrders(CoordinatorEntity, SensorEntity):
         self.async_write_ha_state()
 
 
-class EtsyLastOrder(CoordinatorEntity, SensorEntity):
+class EtsyLastOrder(EtsySensorEntity):
     """Representation of sensor that shows the most recent order with per-SKU breakdown."""
 
     def __init__(self, coordinator: EtsyUpdateCoordinator) -> None:
@@ -368,7 +382,7 @@ class EtsyLastOrder(CoordinatorEntity, SensorEntity):
         return build_receipt_summary(synthetic_receipt)
 
 
-class EtsyPendingOrders(CoordinatorEntity, SensorEntity):
+class EtsyPendingOrders(EtsySensorEntity):
     """Sensor showing open (paid but unshipped) orders.
 
     State is the count of pending orders; each order's detail — same shape as
@@ -461,7 +475,7 @@ class EtsyPendingOrders(CoordinatorEntity, SensorEntity):
         self.async_write_ha_state()
 
 
-class EtsyShopStats(CoordinatorEntity, SensorEntity):
+class EtsyShopStats(EtsySensorEntity):
     """Representation of sensor that shows overall shop statistics."""
 
     def __init__(self, coordinator: EtsyUpdateCoordinator) -> None:
