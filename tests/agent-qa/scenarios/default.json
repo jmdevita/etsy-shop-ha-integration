@@ -1,5 +1,12 @@
 {
   "description": "One USD shop: 4 listings (one at quantity 2, under the low-stock threshold of 5), 4 paid orders (2 unshipped = pending, 2 shipped), 42 reviews.",
+  "qa_expect": [
+    "Shop Info shows FernleafStudio; Shop Statistics shows \"318 total sales\" with total_reviews 42 and average_rating 4.7.",
+    "Active Listings is 4. Recent Orders is 5 (five line items across four paid orders).",
+    "Pending Orders is 2: receipts 9100000004 (newest, buyer Avery Example, gift-wrap message) and 9100000003 (gift, \"Happy housewarming!\"); the two shipped orders are not pending.",
+    "Last Order is receipt 9100000004: 3 units over 2 lines (2 x Hand-thrown Ceramic Mug with Glaze: Ocean Blue, 1 x Beeswax Candle Trio), order_total 82.00, shipping 5.00, tax 6.40, grandtotal 93.40 USD, amount_net 84.53.",
+    "Walnut Serving Board (quantity 2) is at or under the default low-stock threshold of 5; the others are above it."
+  ],
   "shops": [
     {
       "shop": {

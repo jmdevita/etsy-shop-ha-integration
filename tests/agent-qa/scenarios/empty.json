@@ -1,5 +1,8 @@
 {
   "description": "A new shop: no listings, no orders, no reviews.",
+  "qa_expect": [
+    "Shop Info shows FernleafStudio; Active Listings, Recent Orders, Last Order and Pending Orders are all 0; Shop Statistics shows \"0 total sales\". No sensor is unknown or unavailable."
+  ],
   "shops": [
     {
       "shop": {
