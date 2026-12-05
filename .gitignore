@@ -182,3 +182,5 @@ HOME_ASSISTANT_BEST_PRACTICES.md
 
 # Local test scripts and builds
 local_scripts
+# ha-agent-qa runtime state (test token, HA config, runs)
+tests/agent-qa/.work/

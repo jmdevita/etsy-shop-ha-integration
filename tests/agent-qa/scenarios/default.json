@@ -1,0 +1,419 @@
+{
+  "description": "One USD shop: 4 listings (one at quantity 2, under the low-stock threshold of 5), 4 paid orders (2 unshipped = pending, 2 shipped), 42 reviews.",
+  "shops": [
+    {
+      "shop": {
+        "shop_id": 40000001,
+        "shop_name": "FernleafStudio",
+        "title": "FernleafStudio - invented test shop",
+        "announcement": "Invented shop for automated tests.",
+        "currency_code": "USD",
+        "creation_timestamp": "{{now-900d}}",
+        "sale_message": "Thanks for your order!",
+        "digital_sale_message": null,
+        "review_average": 4.7,
+        "review_count": 42,
+        "transaction_sold_count": 318,
+        "listing_active_count": 4,
+        "is_vacation": false,
+        "vacation_message": null,
+        "url": "https://shop.example.test/FernleafStudio"
+      },
+      "listings": [
+        {
+          "listing_id": 1100000001,
+          "title": "Hand-thrown Ceramic Mug",
+          "state": "active",
+          "price": {
+            "amount": 3200,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "currency_code": "USD",
+          "quantity": 12,
+          "views": 420,
+          "num_favorers": 31
+        },
+        {
+          "listing_id": 1100000002,
+          "title": "Linen Tea Towel Set",
+          "state": "active",
+          "price": {
+            "amount": 2400,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "currency_code": "USD",
+          "quantity": 8,
+          "views": 210,
+          "num_favorers": 14
+        },
+        {
+          "listing_id": 1100000003,
+          "title": "Walnut Serving Board",
+          "state": "active",
+          "price": {
+            "amount": 6800,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "currency_code": "USD",
+          "quantity": 2,
+          "views": 380,
+          "num_favorers": 40
+        },
+        {
+          "listing_id": 1100000004,
+          "title": "Beeswax Candle Trio",
+          "state": "active",
+          "price": {
+            "amount": 1800,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "currency_code": "USD",
+          "quantity": 25,
+          "views": 95,
+          "num_favorers": 6
+        }
+      ],
+      "receipts": [
+        {
+          "receipt_id": 9100000004,
+          "buyer_user_id": 30000004,
+          "name": "Avery Example",
+          "status": "Paid",
+          "is_paid": true,
+          "is_shipped": false,
+          "created_timestamp": "{{now-45m}}",
+          "updated_timestamp": "{{now-45m}}",
+          "message_from_buyer": "Could you wrap the mugs separately? Thanks!",
+          "is_gift": false,
+          "gift_message": null,
+          "subtotal": {
+            "amount": 8200,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "total_shipping_cost": {
+            "amount": 500,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "total_tax_cost": {
+            "amount": 640,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "discount_amt": {
+            "amount": 0,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "grandtotal": {
+            "amount": 9340,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "transactions": [
+            {
+              "transaction_id": 9200000006,
+              "receipt_id": 9100000004,
+              "buyer_user_id": 30000004,
+              "listing_id": 1100000001,
+              "title": "Hand-thrown Ceramic Mug",
+              "sku": "MUG-BLU",
+              "quantity": 2,
+              "price": {
+                "amount": 3200,
+                "divisor": 100,
+                "currency_code": "USD"
+              },
+              "variations": [
+                {
+                  "formatted_name": "Glaze",
+                  "formatted_value": "Ocean Blue"
+                }
+              ],
+              "created_timestamp": "{{now-45m}}",
+              "updated_timestamp": "{{now-45m}}"
+            },
+            {
+              "transaction_id": 9200000007,
+              "receipt_id": 9100000004,
+              "buyer_user_id": 30000004,
+              "listing_id": 1100000004,
+              "title": "Beeswax Candle Trio",
+              "sku": "",
+              "quantity": 1,
+              "price": {
+                "amount": 1800,
+                "divisor": 100,
+                "currency_code": "USD"
+              },
+              "variations": [],
+              "created_timestamp": "{{now-45m}}",
+              "updated_timestamp": "{{now-45m}}"
+            }
+          ],
+          "_payment": {
+            "payment_id": 9107000004,
+            "receipt_id": 9100000004,
+            "amount_gross": {
+              "amount": 9340,
+              "divisor": 100,
+              "currency_code": "USD"
+            },
+            "amount_fees": {
+              "amount": 887,
+              "divisor": 100,
+              "currency_code": "USD"
+            },
+            "amount_net": {
+              "amount": 8453,
+              "divisor": 100,
+              "currency_code": "USD"
+            },
+            "currency": "USD"
+          }
+        },
+        {
+          "receipt_id": 9100000003,
+          "buyer_user_id": 30000003,
+          "name": "Sam Placeholder",
+          "status": "Paid",
+          "is_paid": true,
+          "is_shipped": false,
+          "created_timestamp": "{{now-1d}}",
+          "updated_timestamp": "{{now-1d}}",
+          "message_from_buyer": null,
+          "is_gift": true,
+          "gift_message": "Happy housewarming!",
+          "subtotal": {
+            "amount": 6800,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "total_shipping_cost": {
+            "amount": 500,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "total_tax_cost": {
+            "amount": 0,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "discount_amt": {
+            "amount": 0,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "grandtotal": {
+            "amount": 7300,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "transactions": [
+            {
+              "transaction_id": 9200000005,
+              "receipt_id": 9100000003,
+              "buyer_user_id": 30000003,
+              "listing_id": 1100000003,
+              "title": "Walnut Serving Board",
+              "sku": "",
+              "quantity": 1,
+              "price": {
+                "amount": 6800,
+                "divisor": 100,
+                "currency_code": "USD"
+              },
+              "variations": [],
+              "created_timestamp": "{{now-1d}}",
+              "updated_timestamp": "{{now-1d}}"
+            }
+          ],
+          "_payment": {
+            "payment_id": 9107000003,
+            "receipt_id": 9100000003,
+            "amount_gross": {
+              "amount": 7300,
+              "divisor": 100,
+              "currency_code": "USD"
+            },
+            "amount_fees": {
+              "amount": 694,
+              "divisor": 100,
+              "currency_code": "USD"
+            },
+            "amount_net": {
+              "amount": 6606,
+              "divisor": 100,
+              "currency_code": "USD"
+            },
+            "currency": "USD"
+          }
+        },
+        {
+          "receipt_id": 9100000002,
+          "buyer_user_id": 30000002,
+          "name": "Riley Sample",
+          "status": "Completed",
+          "is_paid": true,
+          "is_shipped": true,
+          "created_timestamp": "{{now-3d}}",
+          "updated_timestamp": "{{now-3d}}",
+          "message_from_buyer": null,
+          "is_gift": false,
+          "gift_message": null,
+          "subtotal": {
+            "amount": 2400,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "total_shipping_cost": {
+            "amount": 500,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "total_tax_cost": {
+            "amount": 0,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "discount_amt": {
+            "amount": 0,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "grandtotal": {
+            "amount": 2900,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "transactions": [
+            {
+              "transaction_id": 9200000003,
+              "receipt_id": 9100000002,
+              "buyer_user_id": 30000002,
+              "listing_id": 1100000002,
+              "title": "Linen Tea Towel Set",
+              "sku": "",
+              "quantity": 1,
+              "price": {
+                "amount": 2400,
+                "divisor": 100,
+                "currency_code": "USD"
+              },
+              "variations": [
+                {
+                  "formatted_name": "Colour",
+                  "formatted_value": "Sage"
+                }
+              ],
+              "created_timestamp": "{{now-3d}}",
+              "updated_timestamp": "{{now-3d}}"
+            }
+          ],
+          "_payment": {
+            "payment_id": 9107000002,
+            "receipt_id": 9100000002,
+            "amount_gross": {
+              "amount": 2900,
+              "divisor": 100,
+              "currency_code": "USD"
+            },
+            "amount_fees": {
+              "amount": 276,
+              "divisor": 100,
+              "currency_code": "USD"
+            },
+            "amount_net": {
+              "amount": 2624,
+              "divisor": 100,
+              "currency_code": "USD"
+            },
+            "currency": "USD"
+          }
+        },
+        {
+          "receipt_id": 9100000001,
+          "buyer_user_id": 30000001,
+          "name": null,
+          "status": "Completed",
+          "is_paid": true,
+          "is_shipped": true,
+          "created_timestamp": "{{now-6d}}",
+          "updated_timestamp": "{{now-6d}}",
+          "message_from_buyer": null,
+          "is_gift": false,
+          "gift_message": null,
+          "subtotal": {
+            "amount": 3200,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "total_shipping_cost": {
+            "amount": 500,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "total_tax_cost": {
+            "amount": 0,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "discount_amt": {
+            "amount": 0,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "grandtotal": {
+            "amount": 3700,
+            "divisor": 100,
+            "currency_code": "USD"
+          },
+          "transactions": [
+            {
+              "transaction_id": 9200000001,
+              "receipt_id": 9100000001,
+              "buyer_user_id": 30000001,
+              "listing_id": 1100000001,
+              "title": "Hand-thrown Ceramic Mug",
+              "sku": "",
+              "quantity": 1,
+              "price": {
+                "amount": 3200,
+                "divisor": 100,
+                "currency_code": "USD"
+              },
+              "variations": [],
+              "created_timestamp": "{{now-6d}}",
+              "updated_timestamp": "{{now-6d}}"
+            }
+          ],
+          "_payment": {
+            "payment_id": 9107000001,
+            "receipt_id": 9100000001,
+            "amount_gross": {
+              "amount": 3700,
+              "divisor": 100,
+              "currency_code": "USD"
+            },
+            "amount_fees": {
+              "amount": 352,
+              "divisor": 100,
+              "currency_code": "USD"
+            },
+            "amount_net": {
+              "amount": 3348,
+              "divisor": 100,
+              "currency_code": "USD"
+            },
+            "currency": "USD"
+          }
+        }
+      ]
+    }
+  ]
+}
