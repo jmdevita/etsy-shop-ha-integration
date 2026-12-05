@@ -90,12 +90,16 @@ def render(value):
     return value
 
 
-def load_scenario(name: str) -> list:
+def load_scenario(name: str) -> tuple[list, list]:
+    """A scenario's shops, and its "qa_expect" list: what the integration should
+    show for this data. The bridge never serves qa_expect; the agent gets it."""
     path = SCENARIO_DIR / f"{name}.json"
     if not path.resolve().is_relative_to(SCENARIO_DIR.resolve()) or not path.exists():
         raise FileNotFoundError(name)
     data = json.loads(path.read_text())
-    return data["shops"] if isinstance(data, dict) else data
+    if isinstance(data, list):
+        return data, []
+    return data["shops"], data.get("qa_expect", [])
 
 
 def expected_signature(method: str, path: str, timestamp: str, api_key: str) -> str:
@@ -287,11 +291,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"ok": True, "shops": len(shops)})
         if path.startswith("/_admin/scenario/"):
             name = path.rsplit("/", 1)[1]
-            shops = render(load_scenario(name))
+            shops, expected = load_scenario(name)
+            shops = render(shops)
             with _lock:
                 _state["shops"] = shops
                 _state["scenario"] = name
-            return self._send(200, {"ok": True, "scenario": name, "shops": len(shops)})
+            return self._send(200, {"ok": True, "scenario": name, "shops": len(shops), "expected": expected})
         if path == "/_admin/fail":
             # {"status": 429, "endpoint": "listings", "times": 2}; {"status": null} clears all
             body = body or {}
@@ -329,7 +334,7 @@ class Handler(BaseHTTPRequestHandler):
 def main() -> None:
     initial = os.environ.get("FAKE_ETSY_SCENARIO", "default")
     try:
-        _state["shops"] = render(load_scenario(initial))
+        _state["shops"] = render(load_scenario(initial)[0])
         _state["scenario"] = initial
     except FileNotFoundError:
         pass
