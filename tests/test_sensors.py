@@ -3,13 +3,14 @@
 import pytest
 import json
 from datetime import datetime, timedelta
-from unittest.mock import AsyncMock, Mock
+from unittest.mock import AsyncMock, Mock, patch
 from pathlib import Path
 from custom_components.etsyapp.sensor import (
     EtsyShopInfo,
     EtsyActiveListings,
     EtsyRecentOrders,
     EtsyLastOrder,
+    EtsyPendingOrders,
     EtsyShopStats,
 )
 from custom_components.etsyapp.coordinator import EtsyUpdateCoordinator
@@ -426,3 +427,42 @@ async def test_all_sensors_with_partial_data():
         sensor._handle_coordinator_update()
         # All should complete without errors
         assert sensor.state is not None
+
+ALL_SENSORS = [EtsyShopInfo, EtsyActiveListings, EtsyRecentOrders, EtsyLastOrder, EtsyPendingOrders, EtsyShopStats]
+
+
+def _coordinator(data):
+    coordinator = AsyncMock(spec=EtsyUpdateCoordinator)
+    coordinator.data = data
+    coordinator.config_entry = AsyncMock()
+    coordinator.config_entry.entry_id = "test_entry_id"
+    coordinator.config_entry.options = {}
+    return coordinator
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("sensor_class", ALL_SENSORS)
+async def test_sensor_shows_existing_data_when_added(sensor_class):
+    """A sensor added after the coordinator already has data (e.g. after an
+    entry reload) shows that data right away instead of staying unknown."""
+    sensor = sensor_class(_coordinator(_receipts_coordinator_data()))
+    sensor.async_write_ha_state = Mock()
+
+    with patch("homeassistant.helpers.update_coordinator.CoordinatorEntity.async_added_to_hass", AsyncMock()):
+        await sensor.async_added_to_hass()
+
+    assert sensor.state is not None
+    sensor.async_write_ha_state.assert_called()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("sensor_class", ALL_SENSORS)
+async def test_sensor_waits_when_added_without_data(sensor_class):
+    """Without coordinator data, adding the sensor writes nothing."""
+    sensor = sensor_class(_coordinator(None))
+    sensor.async_write_ha_state = Mock()
+
+    with patch("homeassistant.helpers.update_coordinator.CoordinatorEntity.async_added_to_hass", AsyncMock()):
+        await sensor.async_added_to_hass()
+
+    sensor.async_write_ha_state.assert_not_called()
